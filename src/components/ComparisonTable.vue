@@ -24,6 +24,27 @@ function bestIdx(vals: number[], lowerBetter = false) {
   return vals.every(v => v === best) ? -1 : bi
 }
 
+// Interpolates a gradient from green (best) → yellow → orange → red (worst)
+function cellColor(vals: number[], index: number, lowerBetter = false): string {
+  const min = Math.min(...vals)
+  const max = Math.max(...vals)
+  if (min === max) return 'var(--green)'
+  // t=0 → best, t=1 → worst
+  const t = lowerBetter
+    ? (vals[index] - min) / (max - min)
+    : (max - vals[index]) / (max - min)
+  // Stops: #60f0a0 → #f0e060 → #f0a060 → #f06060
+  const stops = [[0x60, 0xf0, 0xa0], [0xf0, 0xe0, 0x60], [0xf0, 0xa0, 0x60], [0xf0, 0x60, 0x60]]
+  const seg = Math.min(Math.floor(t * 3), 2)
+  const st = t * 3 - seg
+  const [r1, g1, b1] = stops[seg]
+  const [r2, g2, b2] = stops[seg + 1]
+  const r = Math.round(r1 + (r2 - r1) * st)
+  const g = Math.round(g1 + (g2 - g1) * st)
+  const b = Math.round(b1 + (b2 - b1) * st)
+  return `rgb(${r},${g},${b})`
+}
+
 // Per-ETF derived values
 const rows = computed(() =>
   props.results.map(r => {
@@ -53,7 +74,7 @@ const rows = computed(() =>
         <div class="result-ticker" :style="{ color: row.color }">
           {{ row.etf.ticker || '—' }}
         </div>
-        <div class="result-badge">{{ row.etf.market === Market.US ? 'USD' : 'CAD' }}</div>
+        <div class="result-badge">{{ row.etf.market === Market.US ? '🇺🇸' : '🇨🇦' }}</div>
       </div>
 
       <div class="result-rows">
@@ -120,7 +141,7 @@ const rows = computed(() =>
             :style="{ color: row.color }"
           >
             {{ row.etf.ticker || '—' }}<br>
-            <span style="color: var(--muted); font-size: 8px">{{ row.etf.market === Market.US ? 'USD' : 'CAD' }}</span>
+            <span style="color: var(--muted); font-size: 8px">{{ row.etf.market === Market.US ? '🇺🇸' : '🇨🇦' }}</span>
           </th>
         </tr>
       </thead>
@@ -132,8 +153,9 @@ const rows = computed(() =>
           <td
             v-for="(row, i) in rows"
             :key="row.etf.id"
-            class="val-cell neg"
+            class="val-cell"
             :class="{ 'best-cell': bestIdx(rows.map(r => r.cost), true) === i }"
+            :style="{ color: cellColor(rows.map(r => r.cost), i, true) }"
           >
             <span v-if="bestIdx(rows.map(r => r.cost), true) === i" class="best-badge">{{ fc(row.cost) }}</span>
             <span v-else>{{ fc(row.cost) }}</span>
@@ -147,7 +169,8 @@ const rows = computed(() =>
           <td
             v-for="(row, i) in rows"
             :key="row.etf.id"
-            class="val-cell pos"
+            class="val-cell"
+            :style="{ color: cellColor(rows.map(r => r.gross), i, false) }"
           >
             <span v-if="bestIdx(rows.map(r => r.gross)) === i" class="best-badge">{{ fc(row.gross) }}</span>
             <span v-else>{{ fc(row.gross) }}</span>
@@ -163,7 +186,8 @@ const rows = computed(() =>
               v-for="(row, i) in rows"
               :key="row.etf.id"
               class="val-cell"
-              :class="row.etf.market === Market.US ? 'neg' : 'na'"
+              :class="row.etf.market !== Market.US ? 'na' : ''"
+              :style="row.etf.market === Market.US ? { color: cellColor(rows.filter(r => r.etf.market === Market.US).map(r => r.withheld), rows.filter(r => r.etf.market === Market.US).indexOf(row), true) } : {}"
             >
               <template v-if="row.etf.market !== Market.US">—</template>
               <template v-else>
@@ -177,7 +201,8 @@ const rows = computed(() =>
             <td
               v-for="(row, i) in rows"
               :key="row.etf.id"
-              class="val-cell pos"
+              class="val-cell"
+              :style="{ color: cellColor(rows.map(r => r.netDivRrsp), i, false) }"
             >
               <span v-if="bestIdx(rows.map(r => r.netDivRrsp)) === i" class="best-badge">{{ fc(row.netDivRrsp) }}</span>
               <span v-else>{{ fc(row.netDivRrsp) }}</span>
@@ -188,7 +213,8 @@ const rows = computed(() =>
             <td
               v-for="(row, i) in rows"
               :key="row.etf.id"
-              class="val-cell pos"
+              class="val-cell"
+              :style="{ color: cellColor(rows.map(r => r.netDivNonReg), i, false) }"
             >
               <span v-if="bestIdx(rows.map(r => r.netDivNonReg)) === i" class="best-badge">{{ fc(row.netDivNonReg) }}</span>
               <span v-else>{{ fc(row.netDivNonReg) }}</span>
@@ -203,7 +229,8 @@ const rows = computed(() =>
           <td
             v-for="(row, i) in rows"
             :key="row.etf.id"
-            class="val-cell pos"
+            class="val-cell"
+            :style="{ color: cellColor(rows.map(r => r.netRrsp), i, false) }"
           >
             <span v-if="bestIdx(rows.map(r => r.netRrsp)) === i" class="best-badge">{{ fc(row.netRrsp) }}</span>
             <span v-else>{{ fc(row.netRrsp) }}</span>
@@ -214,7 +241,8 @@ const rows = computed(() =>
           <td
             v-for="(row, i) in rows"
             :key="row.etf.id"
-            class="val-cell pos"
+            class="val-cell"
+            :style="{ color: cellColor(rows.map(r => r.netNonReg), i, false) }"
           >
             <span v-if="bestIdx(rows.map(r => r.netNonReg)) === i" class="best-badge">{{ fc(row.netNonReg) }}</span>
             <span v-else>{{ fc(row.netNonReg) }}</span>

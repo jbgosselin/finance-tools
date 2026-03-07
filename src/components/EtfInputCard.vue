@@ -54,8 +54,8 @@ function onTickerInput(e: Event) {
     </div>
 
     <div class="cur-toggle" :style="{ '--cc': color }">
-      <button :class="{ active: etf.market === Market.CA }" @click="setMarket(Market.CA)">CAD</button>
-      <button :class="{ active: etf.market === Market.US }" @click="setMarket(Market.US)">USD</button>
+      <button :class="{ active: etf.market === Market.CA }" @click="setMarket(Market.CA)">🇨🇦 CA</button>
+      <button :class="{ active: etf.market === Market.US }" @click="setMarket(Market.US)">🇺🇸 US</button>
     </div>
 
     <div class="row-2">
