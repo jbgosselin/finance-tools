@@ -183,17 +183,13 @@ const rows = computed(() =>
           <tr>
             <td class="metric">Tax withheld (non-reg/TFSA)</td>
             <td
-              v-for="(row, i) in rows"
+              v-for="row in rows"
               :key="row.etf.id"
               class="val-cell"
-              :class="row.etf.market !== Market.US ? 'na' : ''"
-              :style="row.etf.market === Market.US ? { color: cellColor(rows.filter(r => r.etf.market === Market.US).map(r => r.withheld), rows.filter(r => r.etf.market === Market.US).indexOf(row), true) } : {}"
+              :class="row.etf.market !== Market.US ? 'na' : 'info'"
             >
               <template v-if="row.etf.market !== Market.US">—</template>
-              <template v-else>
-                <span v-if="bestIdx(rows.filter(r => r.etf.market === Market.US).map(r => r.withheld), true) === rows.filter(r => r.etf.market === Market.US).indexOf(row)" class="best-badge">{{ fc(row.withheld) }}</span>
-                <span v-else>{{ fc(row.withheld) }}</span>
-              </template>
+              <template v-else>{{ fc(row.withheld) }}</template>
             </td>
           </tr>
           <tr>
