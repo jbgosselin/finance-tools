@@ -75,7 +75,7 @@ onUnmounted(() => document.removeEventListener('keydown', onEscape))
         @mousedown.prevent="select(etf)"
       >
         <span class="pi-ticker">{{ etf.ticker }}</span>
-        <span class="pi-badge">{{ etf.market }}</span>
+        <span class="pi-badge">{{ etf.market === 'US' ? '🇺🇸 US' : '🇨🇦 CA' }}</span>
         <span class="pi-meta">{{ etf.dividendYield.toFixed(2) }}% yield</span>
         <span class="pi-meta">{{ etf.expenseRatio.toFixed(2) }}% MER</span>
       </div>
