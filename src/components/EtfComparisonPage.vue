@@ -49,9 +49,8 @@ const results = computed(() =>
 
 <template>
   <header class="page-header">
-    <div class="eyebrow">🍁 Canadian ETF Tool</div>
-    <h1>ETF Cost &amp;<br><em>Dividend</em> Analyzer</h1>
-    <p>Add as many ETFs as you want. USD-listed ETFs show withholding tax impact for RRSP vs. non-registered/TFSA accounts.</p>
+    <h1>🍁 Canadian ETF Cost &amp;<br><em>Dividend</em> Analyzer</h1>
+    <p>Choosing between a CAN-listed ETF and its US-listed equivalent isn't just about MER — withholding tax on dividends can quietly erode returns depending on your account type. This tool helps you compare the real after-tax cost of Canadian ETFs side by side, factoring in the 15% U.S. withholding tax that applies in non-registered and TFSA accounts but is waived in an RRSP.</p>
   </header>
 
   <div class="wrap">
