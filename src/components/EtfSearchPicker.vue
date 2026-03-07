@@ -15,8 +15,8 @@ const wrapEl = ref<HTMLElement | null>(null)
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  if (!q) return etfDatabase
-  return etfDatabase.filter(e => e.ticker.toLowerCase().includes(q))
+  if (!q) return []
+  return etfDatabase.filter(e => e.ticker.toLowerCase().includes(q)).slice(0, 50)
 })
 
 function open() {
@@ -79,7 +79,7 @@ onUnmounted(() => document.removeEventListener('keydown', onEscape))
         <span class="pi-meta">{{ etf.dividendYield.toFixed(2) }}% yield</span>
         <span class="pi-meta">{{ etf.expenseRatio.toFixed(2) }}% MER</span>
       </div>
-      <div v-if="filtered.length === 0" class="etf-picker-empty">No matches</div>
+      <div v-if="filtered.length === 0 && query.trim()" class="etf-picker-empty">No matches</div>
       <div class="etf-picker-blank" @mousedown.prevent="addBlank">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
