@@ -6,7 +6,7 @@ import ComparisonTable from './ComparisonTable.vue'
 import { calculateEtfMetrics } from '../utils/etfCalculations'
 import { Market } from '../types/etf'
 import type { Etf, EtfDatabaseEntry } from '../types/etf'
-import etfDatabase from '../data/etfDatabase.json'
+import etfDatabase from '../data/etfDatabase'
 
 const COLORS = ['#c8f060', '#60c8f0', '#f0a060', '#c060f0', '#60f0c8', '#f06090', '#f0e060', '#a060f0']
 

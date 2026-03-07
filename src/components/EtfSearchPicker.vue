@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import etfDatabase from '../data/etfDatabase.json'
+import etfDatabase from '../data/etfDatabase'
 import type { EtfDatabaseEntry } from '../types/etf'
 
 const emit = defineEmits<{
@@ -23,7 +23,7 @@ function open() {
   isOpen.value = true
 }
 
-function select(etf: typeof etfDatabase[number]) {
+function select(etf: EtfDatabaseEntry) {
   emit('select', etf as EtfDatabaseEntry)
   query.value = ''
   inputEl.value?.focus()
