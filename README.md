@@ -1,5 +1,19 @@
-# Vue 3 + Vite
+# Finance Tools
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A collection of client-side calculators for Canadian investors. No backend, no accounts, no data collected — all logic runs in the browser.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Built with Vue 3 + Vite + TypeScript.
+
+## Tools
+
+- **ETF Comparison** — compare ETF costs, dividends, and withholding tax impact across RRSP, TFSA, and non-registered accounts for Canadian and US-listed ETFs
+- **Mortgage vs Investment** — compare interest saved by overpaying your mortgage against after-tax returns from investing the same amount; supports monthly, annual, and lump-sum overpayment modes with a year-by-year breakdown chart
+
+## Setup
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production bundle
+npm run type-check # vue-tsc, no emit
+```

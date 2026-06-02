@@ -20,14 +20,19 @@ npm run type-check  # vue-tsc --build, no emit
 
 - **Framework**: Vue 3 with Composition API (`<script setup>`)
 - **Build tool**: Vite 7
-- `src/App.vue` — root component / layout
+- **Key deps**: `vue-router` (client-side routing), `chart.js` (line charts in Mortgage tool)
+- `src/App.vue` — root component / nav shell
+- `src/router.ts` — vue-router config; lazy-loads each page component
 - `src/components/` — page-level and reusable UI components
 - `src/assets/` — static assets (CSS, images)
+- `src/data/` — ETF database (`etfDatabase.json` raw data; `etfDatabase.ts` typed wrapper)
+- `src/types/` — shared interfaces (`etf.ts`, `mortgage.ts`)
 - `src/utils/` — pure financial calculation functions (no Vue dependencies)
 
 ## Tools
 
 - **ETF Comparison** (`EtfComparisonPage.vue`) — compares ETF cost/dividend metrics; shows withholding tax impact for USD ETFs (RRSP vs non-registered/TFSA)
+- **Mortgage vs Investment** (`MortgageVsInvestmentPage.vue`) — compares interest saved by overpaying a mortgage against after-tax investment returns; supports monthly, annual, and lump-sum overpayment modes; renders a Chart.js line chart and a month-by-month breakdown table
 
 ## Styling
 
@@ -38,9 +43,9 @@ npm run type-check  # vue-tsc --build, no emit
 
 ## TypeScript
 
-- All source files are `.ts` / `<script setup lang="ts">`. Shared types in `src/types/etf.ts`.
+- All source files are `.ts` / `<script setup lang="ts">`. Shared types in `src/types/etf.ts` and `src/types/mortgage.ts`.
 - Type check: `npx vue-tsc --build`
-- JSON data imports (e.g. `etfDatabase.json`) infer `market` as `string` — cast with `as EtfDatabaseEntry` at usage sites
+- ETF data lives in `etfDatabase.json` (compact array format `[ticker, market, dividendYield, expenseRatio][]`). `etfDatabase.ts` parses and re-maps it to `EtfDatabaseEntry[]` — import from `etfDatabase.ts`, not directly from the JSON.
 - `Market` enum (`CA` | `US`) defined in `src/types/etf.ts`
 
 ## Key Vue Patterns
