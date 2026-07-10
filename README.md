@@ -2,7 +2,7 @@
 
 A collection of client-side calculators for Canadian investors. No backend, no accounts, no data collected — all logic runs in the browser.
 
-Built with Vue 3 + Vite + TypeScript.
+Built with SvelteKit + Svelte 5 + TypeScript. Fully prerendered static site via `adapter-static`.
 
 ## Tools
 
@@ -14,6 +14,6 @@ Built with Vue 3 + Vite + TypeScript.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # type-check + production bundle
-npm run type-check # vue-tsc, no emit
+npm run build      # prerender static site to build/
+npm run type-check # svelte-check, no emit
 ```
