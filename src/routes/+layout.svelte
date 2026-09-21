@@ -23,6 +23,11 @@
         class="nav-link"
         class:active={$page.url.pathname === '/mortgage-vs-investment'}
       >Mortgage vs Investment</a>
+      <a
+        href="/account-allocation"
+        class="nav-link"
+        class:active={$page.url.pathname === '/account-allocation'}
+      >Account Allocation</a>
     </div>
   </div>
 </nav>

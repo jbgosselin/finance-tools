@@ -23,5 +23,14 @@
       </div>
       <div class="tool-card-arrow">→</div>
     </a>
+
+    <a href="/account-allocation" class="tool-card">
+      <div class="tool-card-icon">🧩</div>
+      <div class="tool-card-body">
+        <div class="tool-card-name">Account Allocation</div>
+        <div class="tool-card-desc">Split a target ticker allocation across your RRSP and non-registered/TFSA accounts, filling RRSP room with your preferred tickers first.</div>
+      </div>
+      <div class="tool-card-arrow">→</div>
+    </a>
   </div>
 </div>

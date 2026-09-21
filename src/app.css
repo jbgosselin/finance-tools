@@ -836,6 +836,8 @@ body::before {
 .col-month { color: var(--muted); }
 .col-gain  { color: var(--accent); }
 
+.alloc-total { margin: -20px 0 24px; }
+
 /* ── Disclaimer ── */
 .disclaimer {
   padding: 14px 18px;

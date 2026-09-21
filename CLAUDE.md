@@ -26,6 +26,7 @@ npm run type-check  # svelte-kit sync + svelte-check
 - `src/routes/+page.svelte` — home page
 - `src/routes/etf-comparison/+page.svelte` — ETF tool page
 - `src/routes/mortgage-vs-investment/+page.svelte` — Mortgage tool page
+- `src/routes/account-allocation/+page.svelte` — Account Allocation tool page
 - `src/lib/components/` — reusable Svelte components
 - `src/lib/data/` — ETF database (`etfDatabase.json` raw data; `etfDatabase.ts` typed wrapper)
 - `src/lib/types/` — shared interfaces (`etf.ts`, `mortgage.ts`)
@@ -38,6 +39,7 @@ npm run type-check  # svelte-kit sync + svelte-check
 
 - **ETF Comparison** (`src/routes/etf-comparison/+page.svelte`) — compares ETF cost/dividend metrics; shows withholding tax impact for USD ETFs (RRSP vs non-registered/TFSA)
 - **Mortgage vs Investment** (`src/routes/mortgage-vs-investment/+page.svelte`) — compares interest saved by overpaying a mortgage against after-tax investment returns; supports monthly, annual, and lump-sum overpayment modes; renders a Chart.js line chart and a month-by-month breakdown table
+- **Account Allocation** (`src/routes/account-allocation/+page.svelte`) — user defines any number of named accounts (balance + RRSP checkbox) and tickers (target % + RRSP preference); fills RRSP room with RRSP-preferred tickers first (in entry order), then remaining tickers, then spreads each bucket's total across its accounts proportional to balance; a simple rule-based split, not a tax optimizer
 
 ## Styling
 
